@@ -1,0 +1,64 @@
+$secondary: #4527A0;
+$primary: #B2FF59;
+
+$btn-padding-y-lg: 1.25rem;
+$btn-padding-x-lg: 1.25rem;
+$btn-border-radius: 0;
+$btn-border-radius-sm: 0;
+$btn-border-radius-lg: 0;
+
+$input-border-color: #000000;
+$input-border-width: 2px;
+$input-border-radius: 0;
+$input-border-radius-lg: 0;
+
+$input-group-addon-bg: #ffffff;
+
+ 
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+.container-sm {
+    max-width: 540px;
+}
+
+.hero-wrapper {
+    position: absolute;
+    /*adds scrollbar*/
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.bg {
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    -moz-background-size: cover;
+    -webkit-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+}
+  
+.hero-bg {
+    overflow: hidden;
+    min-height: 100%;
+    /* makes full screen for mobile*/
+}
+  
+.center-v {
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+  
+h1 {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 48px !important;
+}
+
+.fs-1 {
+    font-size: 48px !important;
+}

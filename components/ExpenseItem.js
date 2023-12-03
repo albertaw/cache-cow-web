@@ -1,0 +1,20 @@
+export default function ExpenseItem(props) {
+    return (
+        <li>
+            <div className='row mb-3 g-2'>
+                <div className='col-7'>
+                    <input type="text" data-id={props.id} className='form-control form-control-lg' name="description" placeholder='Description' value={props.description} onChange={props.handleDescriptionChange} />
+                </div>
+                <div className='col-4'>
+                    <div className='input-group'>
+                    <span class="input-group-text">$</span>
+                    <input type="number" data-id={props.id} className="form-control form-control-lg" name="amount" placeholder="0" value={props.amount} onChange={props.handleExpenseChange} />
+                    </div>
+                </div>
+                <div className='col-1'>
+                    <button type="button" data-id={props.id} className="btn fs-4 fw-bold" onClick={props.onClick}>x</button>
+                </div>
+            </div>
+        </li>
+    )
+}
