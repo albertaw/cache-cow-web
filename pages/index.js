@@ -23,11 +23,6 @@ export default class Home extends Component {
     this.updateRemaining = this.updateRemaining.bind(this);
   }
 
-
-  // const [remaining, setRemaining] = useState(0);
-  // const [amount, setAmount] = useState(0);
-  // const [expenses, setExpenses] = useState([{id: '0', description: 'Rent', amount: 1500}]);
-
   handleIncomeChange(e) {
     let income = e.target.value;
     if (income === '') {
@@ -59,21 +54,6 @@ export default class Home extends Component {
   }
 
   handleExpenseChange(e) {
-    // let expensesCopy = [...expenses];
-    // let index = expensesCopy.findIndex(expense => expense.id = 0)
-    // expensesCopy[index].amount = e.target.value;
-    // setExpenses(expensesCopy);
-    
-    // const expensesCopy = this.state.expenses.map(expense => {
-    //   if (expense.id == e.target.attributes['data-id'].value) {
-    //    return {
-    //     ...expense,
-    //     amount: e.target.value,
-    //    };
-    //   } else {
-    //     return expense;
-    //   }
-    // })
  
     let id = e.target.attributes['data-id'].value
     let expensesCopy = [];
@@ -95,7 +75,9 @@ export default class Home extends Component {
     let totalExpenses = 0;
 
     for(let expense of this.state.expenses) {
-      totalExpenses += expense.amount;
+      if (!isNaN(expense.amount)) {
+        totalExpenses += expense.amount;
+      }
     }
 
     let totalRemaining = income - totalExpenses;
@@ -141,10 +123,9 @@ export default class Home extends Component {
       }
       
     }
-    //expensesCopy.filter(expense => expense.id != e.target.attributes['data-id']);
+   
     this.setState({expenses: expensesCopy});
     this.updateRemaining(expensesCopy);
-    //console.log(id, this.state.expenses);
   }
 
   render() {

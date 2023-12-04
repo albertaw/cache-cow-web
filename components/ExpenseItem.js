@@ -7,7 +7,7 @@ export default function ExpenseItem(props) {
                 </div>
                 <div className='col-4'>
                     <div className='input-group'>
-                    <span class="input-group-text">$</span>
+                    <span className="input-group-text">$</span>
                     <input type="number" data-id={props.id} className="form-control form-control-lg" name="amount" placeholder="0" value={props.amount} onChange={props.handleExpenseChange} />
                     </div>
                 </div>
