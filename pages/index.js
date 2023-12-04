@@ -10,8 +10,7 @@ export default class Home extends Component {
     this.state = {
       remaining: 0,
       income: '',
-      expenses: [
-        {id: uuidv4(), description: '', amount: ''}]
+      expenses: []
     }
 
     this.handleIncomeChange = this.handleIncomeChange.bind(this);
@@ -21,6 +20,10 @@ export default class Home extends Component {
     this.handleClickAdd = this.handleClickAdd.bind(this);
     this.handleClickRemove = this.handleClickRemove.bind(this);
     this.updateRemaining = this.updateRemaining.bind(this);
+  }
+
+  componentDidMount() {
+    this.setState({expenses: [{id: uuidv4(), description: '', amount: ''}]})
   }
 
   handleIncomeChange(e) {
@@ -48,8 +51,6 @@ export default class Home extends Component {
     });
 
     this.setState({expenses: expensesCopy});
-    console.log(e.target.attributes['data-id']);
-    console.log(this.state.expenses);
 
   }
 
@@ -110,7 +111,6 @@ export default class Home extends Component {
     }
     expensesCopy.push(expense);
     this.setState({expenses: expensesCopy});
-    console.log(expensesCopy);
   }
 
   handleClickRemove(e) {
