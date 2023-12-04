@@ -12,7 +12,9 @@ export default function ExpenseItem(props) {
                     </div>
                 </div>
                 <div className='col-1'>
-                    <button type="button" data-id={props.id} className="btn fs-4 fw-bold" onClick={props.onClick}>x</button>
+                    <button type="button" data-id={props.id} className="btn btn-primary btn-lg fw-bold" onClick={props.onClick}>
+                       X
+                    </button>
                 </div>
             </div>
         </li>

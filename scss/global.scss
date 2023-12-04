@@ -1,8 +1,8 @@
 $secondary: #4527A0;
 $primary: #B2FF59;
 
-$btn-padding-y-lg: 1.25rem;
-$btn-padding-x-lg: 1.25rem;
+// $btn-padding-y-lg: 1.25rem;
+// $btn-padding-x-lg: 1.25rem;
 $btn-border-radius: 0;
 $btn-border-radius-sm: 0;
 $btn-border-radius-lg: 0;
@@ -11,15 +11,34 @@ $input-border-color: #000000;
 $input-border-width: 2px;
 $input-border-radius: 0;
 $input-border-radius-lg: 0;
+$input-focus-border-color: #000000;
+$input-focus-box-shadow: 0;
 
 $input-group-addon-bg: #ffffff;
 
  
 @import "../node_modules/bootstrap/scss/bootstrap";
 
+.btn-xl {
+    padding: 1.25rem
+}
+
 .container-sm {
     max-width: 540px;
 }
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
 
 .hero-wrapper {
     position: absolute;

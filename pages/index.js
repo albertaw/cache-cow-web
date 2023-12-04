@@ -9,9 +9,9 @@ export default class Home extends Component {
     super(props);
     this.state = {
       remaining: 0,
-      income: 0,
+      income: '',
       expenses: [
-        {id: uuidv4(), description: '', amount: 0}]
+        {id: uuidv4(), description: '', amount: ''}]
     }
 
     this.handleIncomeChange = this.handleIncomeChange.bind(this);
@@ -29,12 +29,15 @@ export default class Home extends Component {
   // const [expenses, setExpenses] = useState([{id: '0', description: 'Rent', amount: 1500}]);
 
   handleIncomeChange(e) {
-    //setAmount(e.target.value);
-    let income = e.target.value === '' ? 0 : parseInt(e.target.value)
-    this.setState({income: income});
-    let a = this.getRemaining(income);
-    //setRemaining(a);
-    this.setState({remaining: a});
+    let income = e.target.value;
+    if (income === '') {
+      this.setState({income: income});
+      this.setState({remaining: this.getRemaining(0)});
+    } else {
+      this.setState({income: parseInt(income)});
+      this.setState({remaining: this.getRemaining(income)});
+    }
+    
   }
 
  handleDescriptionChange(e){
@@ -76,7 +79,7 @@ export default class Home extends Component {
     let expensesCopy = [];
     for (let expense of this.state.expenses) {
       if (expense.id == id) {
-        let amount = e.target.value === '' ? 0 : parseInt(e.target.value)
+        let amount = e.target.value === '' ? '' : parseInt(e.target.value)
         expensesCopy.push({...expense, amount: amount});
       } else {
         expensesCopy.push({...expense});
@@ -86,8 +89,6 @@ export default class Home extends Component {
     
     this.setState({expenses: expensesCopy});
     this.updateRemaining(expensesCopy);
-    //console.log(e.target.attributes['data-id']);
-    console.log(this.state.expenses);
   }
 
   getRemaining(income) {
@@ -118,7 +119,7 @@ export default class Home extends Component {
     let expense = {
       id: uuidv4(),
       description: '',
-      amount: 0
+      amount: ''
     }
 
     let expensesCopy = []
@@ -160,7 +161,7 @@ export default class Home extends Component {
             handleDescriptionChange={this.handleDescriptionChange}
             handleExpenseChange={this.handleExpenseChange}
             onClick={this.handleClickRemove} />
-          <button type="button" class="btn btn-primary btn-lg fw-bold text-uppercase" onClick={this.handleClickAdd}>Add Expense</button>
+          <button type="button" class="btn btn-primary btn-xl fw-bold text-uppercase" onClick={this.handleClickAdd}>Add Expense</button>
         </section>
       </div>
     )
