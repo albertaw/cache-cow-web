@@ -12,7 +12,7 @@ export default class Home extends Component {
     this.state = {
       budgetId: uuidv4(),
       remaining: 0,
-      budgetAmount: 0,
+      budgetAmount: '',
       budgetSaveMode: false,
       //categories: [{id: '0', description: 'Bills and Utilities'}, {id: '1', description: 'Food'}],
       budget: [],
@@ -87,7 +87,7 @@ export default class Home extends Component {
       }
     ]
     
-    this.setState({budget: budget});
+    //this.setState({budget: budget});
   }
 
 
@@ -299,7 +299,7 @@ export default class Home extends Component {
       <div className=' overflow-x-hidden'>
      
         <section className='container-sm'>
-          <h2 className='text-center fw-bold display-5 m-5'>$ {this.state.remaining}</h2>
+          <p id="remaining" className='text-center fw-bold display-5 m-5'>$ {this.state.remaining}</p>
           {this.state.budgetSaveMode ?
           <BudgetItem 
             value={this.state.budgetAmount}
@@ -315,7 +315,7 @@ export default class Home extends Component {
               <span className='text-uppercase fw-bold fs-4'>Expenses</span>
             </div>
             <div className='col'>
-            <button type="button" class="btn btn-primary btn-lg fw-bold text-uppercase float-end" data-bs-toggle="modal" data-bs-target="#createExpenseModal" onClick={this.handleAddClick}>Add Expense</button>
+            <button type="button" id="btnAddExpense" class="btn btn-primary btn-lg fw-bold text-uppercase float-end" data-bs-toggle="modal" data-bs-target="#createExpenseModal" onClick={this.handleAddClick}>Add Expense</button>
             </div>
           </div>
          

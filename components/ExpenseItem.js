@@ -1,12 +1,12 @@
 export default function ExpenseItem(props) {
     return ( 
-        <li key={props.id}>
+        <li key={props.id} data-cy="expenseItem">
             <div className='row mb-3 g-0 align-items-center'>
                 <div className='col-6'>
-                    <span className="fs-5">{props.description}</span>
+                    <span data-cy="description" className="fs-5">{props.description}</span>
                 </div>
                 <div className='col-4'>
-                    <span className="fs-5">$ {props.amount}</span>
+                    <span data-cy="amount" className="fs-5">$ {props.amount}</span>
                 </div>
                 <div className='col-1'>
                     <button type="button" className="btn btn-lg" data-id={props.id} onClick={props.onEdit} data-bs-toggle="modal" data-bs-target="#editExpenseModal"> 
