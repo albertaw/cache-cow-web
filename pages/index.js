@@ -171,8 +171,8 @@ export default class Home extends Component {
   //the following 3 functions can be 1 generic function
   handleCategoryChange(e) {
     const select = document.getElementById('selectCategory');
-    console.log(select);
-    const text = select.options[select.selectedIndex].text;
+    const text = select.options[e.target.value].text;
+    console.log(text);
     this.setState({expenseCategoryText: text});
     this.setState({expenseCategory: e.target.value});
   }
@@ -213,7 +213,7 @@ export default class Home extends Component {
   
   handleSaveExpense() {
     const categoryId = this.state.expenseCategory;
-    const categoryDescription = this.state.expenseCategoryText;
+    const categoryText = this.state.expenseCategoryText;
     const description = this.state.expenseDescription;
     const amount = this.state.expenseAmount;
     
@@ -221,7 +221,7 @@ export default class Home extends Component {
       id: uuidv4(),
       budgetId: this.state.budgetId,
       categoryId: categoryId,
-      category: categoryDescription,
+      category: categoryText,
       description: description,
       amount: amount
     }
@@ -279,7 +279,8 @@ export default class Home extends Component {
   }
 
   handleDeleteExpense(e) {
-    let id = e.currentTarget.id;
+    const id = e.currentTarget.getAttribute('data-id');
+    console.log(id);
     let budgetCopy = [];
     for (let expense of this.state.budget) {
       if (expense.id !== id) {
@@ -310,7 +311,7 @@ export default class Home extends Component {
             onChange={this.handlebudgetChange}
             onClick={this.toggleBudgetMode} />
           }
-          <div className="row align-items-center mb-3 g-0 border">
+          <div className="row align-items-center mb-3 g-0">
             <div className='col'>
               <span className='text-uppercase fw-bold fs-4'>Expenses</span>
             </div>
@@ -319,7 +320,7 @@ export default class Home extends Component {
             </div>
           </div>
          
-          <div className='row g-0 border'>
+          <div className='row g-0'>
             <ExpenseCategoryList 
               budget={this.state.budget}
               onEdit={this.handleEditClick}

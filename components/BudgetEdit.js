@@ -1,6 +1,6 @@
 export default function BudgetEdit(props) {
     return (
-        <div id="budgetEdit" className='row mb-3 g-0 border'>
+        <div id="budgetEdit" className='row mb-3 g-0'>
             <label for="budget" className="form-label col-12 col-sm-6 col-form-label text-uppercase fw-bold fs-4">Budget Amount</label>
             <div className='col-10 col-sm-4'>
               <div className='input-group'>

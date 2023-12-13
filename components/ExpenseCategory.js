@@ -4,7 +4,7 @@ export default function ExpenseCategory(props) {
     return (
         <div class="accordion-item">
             <h2 class="accordion-header">
-                <button data-cy="category-header" class="accordion-button fs-4" type="button" data-bs-toggle="collapse" data-bs-target={'#category'+props.categoryId} aria-expanded="false" aria-controls="flush-collapseOne">
+                <button data-cy="categoryHeader" class="accordion-button fs-4" type="button" data-bs-toggle="collapse" data-bs-target={'#category'+props.categoryId} aria-expanded="false" aria-controls="flush-collapseOne">
                     {props.category}
                 </button>
             </h2>

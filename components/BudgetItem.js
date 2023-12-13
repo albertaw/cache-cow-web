@@ -1,6 +1,6 @@
 export default function BudgetItem(props) {
     return (
-        <div id="budgetItem" className='row mb-3 g-0 align-items-center border'>
+        <div id="budgetItem" className='row mb-3 g-0 align-items-center'>
             <label for="budget" className="form-label col-12 col-sm-6 col-form-label text-uppercase fw-bold fs-4">Budget Amount</label>
             <div className='col-10 col-sm-4'>
               <span className="fs-4">$ {props.value}</span>
