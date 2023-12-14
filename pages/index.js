@@ -5,6 +5,7 @@ import ExpenseCategoryList from '@/components/ExpenseCategoryList';
 import ExpenseModal from '../components/ExpenseModal';
 import { v4 as uuidv4 } from 'uuid';
 import React, { Component } from 'react';
+import Plot from 'react-plotly.js';
 
 export default class Home extends Component {
   constructor(props) {
@@ -21,8 +22,7 @@ export default class Home extends Component {
       expenseCategoryText: 'Bills and Utilities',
       expenseDescription: '',
       expenseAmount: '',
-      disableSaveExpense: true,
-     
+      disableSaveExpense: true
     }
 
     this.handlebudgetChange = this.handlebudgetChange.bind(this);
@@ -297,35 +297,69 @@ export default class Home extends Component {
 
   render() {
     return (
-      <div className=' overflow-x-hidden'>
-     
-        <section className='container-sm'>
-          <p id="remaining" className='text-center fw-bold display-5 m-5'>$ {this.state.remaining}</p>
-          {this.state.budgetSaveMode ?
-          <BudgetItem 
-            value={this.state.budgetAmount}
-            onClick={this.toggleBudgetMode} />
-          :
-          <BudgetEdit 
-            value={this.state.budgetAmount}
-            onChange={this.handlebudgetChange}
-            onClick={this.toggleBudgetMode} />
-          }
-          <div className="row align-items-center mb-3 g-0">
-            <div className='col'>
-              <span className='text-uppercase fw-bold fs-4'>Expenses</span>
+      <div className='container-lg'>
+        <div class="row">
+          <section className='col-md-6'>
+            <p id="remaining" className='text-center fw-bold display-5 m-5'>$ {this.state.remaining}</p>
+            {this.state.budgetSaveMode ?
+            <BudgetItem 
+              value={this.state.budgetAmount}
+              onClick={this.toggleBudgetMode} />
+            :
+            <BudgetEdit 
+              value={this.state.budgetAmount}
+              onChange={this.handlebudgetChange}
+              onClick={this.toggleBudgetMode} />
+            }
+            <div className="row align-items-center mb-3 g-0">
+              <div className='col'>
+                <span className='text-uppercase fw-bold fs-4'>Expenses</span>
+              </div>
+              <div className='col'>
+              <button type="button" id="btnAddExpense" class="btn btn-primary btn-lg fw-bold text-uppercase float-end" data-bs-toggle="modal" data-bs-target="#createExpenseModal" onClick={this.handleAddClick}>Add Expense</button>
+              </div>
             </div>
-            <div className='col'>
-            <button type="button" id="btnAddExpense" class="btn btn-primary btn-lg fw-bold text-uppercase float-end" data-bs-toggle="modal" data-bs-target="#createExpenseModal" onClick={this.handleAddClick}>Add Expense</button>
+          
+            <div className='row g-0'>
+              <ExpenseCategoryList 
+                budget={this.state.budget}
+                onEdit={this.handleEditClick}
+                onDelete={this.handleDeleteExpense} />
             </div>
-          </div>
-         
-          <div className='row g-0'>
-            <ExpenseCategoryList 
-              budget={this.state.budget}
-              onEdit={this.handleEditClick}
-              onDelete={this.handleDeleteExpense} />
-          </div>
+          </section>
+          <section className='col-md-6 text-center'>
+            <Plot
+              data={[
+                {
+                  labels: ['Recurring Bills', 'Entertainment', 'Food', 'Debt', 'Savings'],
+                  values: [2000, 200, 500, 300, 1000],
+                  type: 'pie',
+                  hole: .4,
+                  marker: {
+                      colors: ['#4527A0', '#B388FF', '#7C4DFF', '#673AB7', '#6200EA']
+                  },
+                  textfont: {
+                    color: '#ffffff'
+                  },
+                  hoverlabel: {font: {color: '#ffffff'}}
+                }
+              ]}
+             
+              layout={
+                {
+                  showlegend: false,
+                  width: 450,
+                  height: 450,
+                  margin: {
+                    b: 0,
+                    l: 0,
+                    r: 0
+                  }
+                }
+              }
+              />
+          </section>
+        </div>
           <ExpenseModal
             id='editExpenseModal' //needs to be different
             title='Edit expense'
@@ -352,8 +386,8 @@ export default class Home extends Component {
             onExpenseAmountChange={this.handleExpenseAmountChange}
             disabled={this.state.disableSaveExpense}
              />
-          {/* <Script src="js/bootstrap.bundle.min.js"/> */}
-        </section>
+         
+        
        </div>
     )
   }
