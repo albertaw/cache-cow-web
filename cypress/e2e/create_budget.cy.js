@@ -44,7 +44,7 @@ describe('Create a budget page', () => {
         cy.get('#createExpenseModal').find('[data-cy="saveBtn"]').click()
         cy.get('#remaining').should('have.text', '$ 1500')
 
-        cy.get('[data-cy="categoryHeader"]').eq(0).should('have.text', 'Bills and Utilities')
+        cy.get('[data-cy="categoryHeader"]').eq(0).should('have.text', 'Recurring Bills')
         cy.get('[data-cy="categoryHeader"]').eq(1).should('have.text', 'Savings')
         cy.get('.accordion-item').eq(0).find('[data-cy="description"]').should('have.text', 'Rent')
         cy.get('.accordion-item').eq(0).find('[data-cy="amount"]').should('have.text', '$ 2000')

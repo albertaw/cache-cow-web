@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "cypress:open": "cypress open"
+    "cypress:open": "cypress open",
+    "sass":"sass --watch ./scss/global.scss ./styles/global.css"
+
   },
   "dependencies": {
     "bootstrap": "^5.3.2",
