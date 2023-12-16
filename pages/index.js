@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import ExpenseModal from '../components/ExpenseModal';
 import { v4 as uuidv4 } from 'uuid';
-import React, { Component } from 'react';
-import CreateBudgetApp from '@/components/CreateBudgetApp';
+import CreateBudgetApp from '../components/CreateBudgetApp';
 
-//export default class Home extends Component {
 export default function Home() {
   let budget = [
     {
@@ -158,15 +156,17 @@ export default function Home() {
     
     return (
       <div className='container-lg'>
-          <CreateBudgetApp 
-            budgetAmount={budgetAmount}
-            onBudgetAmountChange={handleBudgetAmountChange}
-            remaining={remaining}
-            expenses={expenses}
-            onEditExpenseClick={handleEditExpenseClick}
-            onDeleteExpenseClick={deleteExpense}
-             />
-  
+            {/* <Suspense fallback={<p>Loading</p>}> */}
+              <CreateBudgetApp 
+              budgetAmount={budgetAmount}
+              onBudgetAmountChange={handleBudgetAmountChange}
+              remaining={remaining}
+              expenses={expenses}
+              onEditExpenseClick={handleEditExpenseClick}
+              onDeleteExpenseClick={deleteExpense}
+              />
+            {/* </Suspense> */}
+
           <ExpenseModal 
             id='createExpenseModal'
             title='Create expense'

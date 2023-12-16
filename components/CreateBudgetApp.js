@@ -1,5 +1,7 @@
 import { useState } from 'react';
 //import Plot from 'react-plotly.js';
+import dynamic from "next/dynamic";
+const Plot = dynamic(() => import("react-plotly.js"), { ssr: false, })
 import BudgetEdit from './BudgetEdit';
 import BudgetItem from './BudgetItem';
 
@@ -8,7 +10,7 @@ function BudgetItemRow(props) {
         <li key={props.id} data-cy="expenseItem">
             <div className='row mb-3 g-0 align-items-center'>
                 <div className='col-6'>
-                    <span data-cy="description" className="fs-5">{props.description}</span>
+                    <span data-cy="description" className="fs-5 text-capitalize">{props.description}</span>
                 </div>
                 <div className='col-4'>
                     <span data-cy="amount" className="fs-5">$ {props.amount}</span>
@@ -141,9 +143,20 @@ function BudgetAddBtn() {
 }
 
 function CreatBudgetTable(props) {
+    function getColor() {
+        const green = '#09af00';
+        const red = '#D50000';
+        const black = '#000000';
+        const amount = props.remaining;
+
+        if (amount < 0) return red;
+        //else if (amount > 0) return green;
+        else return black;
+    }
+    
     return (
         <div className='col-md-6'>
-            <p id="remaining" className='text-center fw-bold display-5 m-5'>$ {props.remaining}</p>
+            <p id="remaining" className='text-center fw-bold display-5 m-5' style={{color:getColor()}}>$ {props.remaining}</p>
             <BudgetAmount 
                 budgetAmount={props.budgetAmount}
                 canEditBudgetAmount={props.canEditBudgetAmount}
@@ -172,7 +185,7 @@ function BudgetGraph({categories, categoryTotals}) {
                   type: 'pie',
                   hole: .4,
                   marker: {
-                      colors: ['#4527A0', '#B388FF', '#7C4DFF', '#673AB7', '#6200EA']
+                      colors: ['#512DA8', '#6200EA', '#651FFF', '#7C4DFF', '#7E57C2']
                   },
                   textfont: {
                     color: '#ffffff'
@@ -184,9 +197,10 @@ function BudgetGraph({categories, categoryTotals}) {
               layout={
                 {
                   showlegend: false,
-                  width: 450,
-                  height: 450,
+                  width: 500,
+                  height: 500,
                   margin: {
+                    t: 160,
                     b: 0,
                     l: 0,
                     r: 0
@@ -224,7 +238,6 @@ export default function CreateBudgetApp({
     const categories = Object.keys(categoriesAndTotals);
     const categoryTotals = Object.values(categoriesAndTotals);
     
-    
     const [canEditBudgetAmount, setCanEditBudgetAmount] = useState(true);
     
     return (
@@ -239,10 +252,10 @@ export default function CreateBudgetApp({
                 onEditExpenseClick={onEditExpenseClick}
                 onDeleteExpenseClick={onDeleteExpenseClick}
             />
-            {/* <BudgetGraph
+            <BudgetGraph
                 categories={categories}
                 categoryTotals={categoryTotals}
-            /> */}
+            />
         </div>
     )
 }
