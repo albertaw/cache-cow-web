@@ -40,6 +40,11 @@ $accordion-button-focus-box-shadow: 0;
     max-width: 540px;
 }
 
+.active {
+    font-weight: bold;
+    color: $secondary;
+}
+
 .wrapper {
     width: 100vw;
 }

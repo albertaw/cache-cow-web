@@ -11863,6 +11863,11 @@ textarea.form-control-lg {
   max-width: 540px;
 }
 
+.active {
+  font-weight: bold;
+  color: #4527A0;
+}
+
 .wrapper {
   width: 100vw;
 }
