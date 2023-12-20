@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
-import AddPaymentModal from '../components/AddPaymentModal';
+import AddPaymentModal from './AddPaymentModal';
+import Digits from "./Digits";
+import PaymentList from "./PaymentList";
 
 export default function SavingsTracker() {
     const [goal, setGoal] = useState(0);
@@ -7,13 +9,12 @@ export default function SavingsTracker() {
     const [payment, setPayment] = useState(0);
     const [totalPaid, setTotalPaid] = useState(0);
     const [currentPayment, setCurrentPayment] = useState('');
+    const [numDigits, setNumDigits] = useState(4);
 
     const goalFormatted =  goal.toLocaleString('en', {useGrouping:true});
 
     useEffect(() => {
-        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
-
+       
         const data = sessionStorage.getItem("goal");
         if (data) {
             const obj = JSON.parse(data);
@@ -26,74 +27,55 @@ export default function SavingsTracker() {
         if (totalPaid) {
             setTotalPaid(totalPaid);
         }
+
     }, []);
 
-    function PaymentUnpaid(props) {
-        return (
-            <div className="col-2 text-center">
-                <span className="d-block">${payment}</span>
-                <i className="display-2 bi bi-piggy-bank"></i>
-            </div>
-        )
-    }
+  
 
-    function PaymentPaid(props) {
-        return (
-            <div className="col-2 text-center">
-                <span className="d-block">${payment}</span>
-                <i className="display-2 bi bi-piggy-bank-fill text-pink"></i>
-            </div>
-        )
-    }
-
-    function PaymentInProgress(props) {
-        const value = (props.amount / payment) * 100;
-        const remaining = payment - props.amount;
-        const style = {
-            width: value + '%'
-        }
-
-        return (
-            <div className="col-2" data-bs-toggle="popover">
-                <div className="p-2" >
-                    <div class="progress" style={{height: "8px"}} role="progressbar" aria-label="Basic example" aria-valuenow={value} aria-valuemin="0" aria-valuemax="100"  data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title={`$ ${remaining} left`}>
-                        <div className="progress-bar bg-secondary" style={style}></div>
-                    </div>
-                </div>
-               
-                <i className="display-2 bi bi-piggy-bank"></i>
-             
-            </div>
-        )
-    }
-
-    function PaymentList(props) {
-        const payments = [];
-        let paid = totalPaid;
-    
-        for (let i = 0; i < numPayments; i++) {
-            if (paid >= payment) {
-                payments.push(<PaymentPaid key={i} />);
-                paid -= payment
-            } else if (paid > 0) {
-                payments.push(<PaymentInProgress key={i} amount={paid} />);
-                paid = 0;
-
+    function increment(beg, end, key) {
+        let el = document.getElementById(key);
+        let id = setInterval(frame, 150);
+        let start = beg;
+        let final = end < beg ? end + 10 : end;
+        function frame() {
+            if (start == final) {
+                clearInterval(id);
             } else {
-                payments.push(<PaymentUnpaid key={i} />)
-            }   
+                start += 1;
+                el.innerHTML = start % 10;
+                console.log("el", el);
+            }
         }
+    }
 
-        return (
-            <div className="row mb-10">{payments}</div>
-        )
+    function startAnimation(begDigits, endDigits) {
+        for (let i = 0; i < numDigits; i++) {
+            increment(begDigits[i], endDigits[i], "digit"+i);
+        }
+    }
+    
+    function convertToDigits(num) {
+        let digits = Array(numDigits).fill(0);    //may need to pad with zeros
+        let i = numDigits - 1;
+        while(num > 0) {
+            const digit = num % 10;
+            digits[i] = digit;
+            i -= 1;
+            num = Math.floor(num/10);
+        }
+        return digits;
     }
 
     function onAddPayment() {
-        const total = parseInt(currentPayment) + totalPaid;
-        sessionStorage.setItem("totalPaid", total)
-        setTotalPaid(total);
-        setCurrentPayment('');
+        const endTotal = parseInt(currentPayment) + totalPaid;
+        const begDigits = convertToDigits(totalPaid);
+        const endDigits = convertToDigits(endTotal);
+        console.log(begDigits, endDigits);
+        startAnimation(begDigits, endDigits);
+
+        sessionStorage.setItem("totalPaid", endTotal)
+        setTotalPaid(endTotal);
+        setCurrentPayment('');  
     }
 
     
@@ -105,8 +87,12 @@ export default function SavingsTracker() {
             </div>
             <div className="container-sm">
                 <h1 className="text-center text-uppercase mb-3 mt-3">Savings Tracker</h1>
-                <p id="goal" className='text-center display-5 mb-3 '>${totalPaid} of ${goalFormatted}</p>
-                <PaymentList />
+                <p id="goal" className='text-center display-6 m-0'>Goal: ${goalFormatted}</p>
+                <Digits num={convertToDigits(totalPaid)}/>
+                <PaymentList 
+                    totalPaid={totalPaid}
+                    numPayments={numPayments}
+                    payment={payment}/>
             </div>
             <AddPaymentModal 
                 currentPayment={currentPayment}
