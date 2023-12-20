@@ -1,5 +1,7 @@
 $secondary: #4527A0;
 $primary: #B2FF59;
+$info: #00BFA5;
+
 
 // $btn-padding-y-lg: 1.25rem;
 // $btn-padding-x-lg: 1.25rem;
@@ -21,7 +23,6 @@ $modal-content-border-radius: 0;
 $modal-header-border-width: 0;
 $modal-footer-border-width: 0;
 
-
 $accordion-border-color: #000000;
 $accordion-border-width: 2px;
 $accordion-border-radius: 0;
@@ -30,6 +31,8 @@ $accordion-button-active-color: #000000;
 $accordion-button-focus-border-color: #000000;
 $accordion-button-focus-box-shadow: 0;
  
+$alert-border-radius: 0;
+
 @import "../node_modules/bootstrap/scss/bootstrap";
 
 .btn-xl {
@@ -99,12 +102,16 @@ input[type=number] {
     left: 50%;
     transform: translate(-50%, -50%);
 }
-  
-h1 {
-    font-family: 'Comfortaa', sans-serif;
-    font-size: 48px !important;
-}
+
 
 .fs-1 {
     font-size: 48px !important;
+}
+
+.mb-10 {
+    margin-bottom: 10em;
+}
+
+.text-pink {
+    color: #d63384;
 }

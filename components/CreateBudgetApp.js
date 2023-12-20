@@ -1,5 +1,4 @@
-import { useState } from 'react';
-//import Plot from 'react-plotly.js';
+import {useState } from 'react';
 import dynamic from "next/dynamic";
 const Plot = dynamic(() => import("react-plotly.js"), { ssr: false, })
 import BudgetEdit from './BudgetEdit';
@@ -77,6 +76,7 @@ function BudgetTable(props) {
 
         const itemRows = item.expenses.map(expense => {
             return <BudgetItemRow
+                key={expense.id}
                 id={expense.id}
                 description={expense.description}
                 amount={expense.amount}
@@ -153,10 +153,12 @@ function CreatBudgetTable(props) {
         //else if (amount > 0) return green;
         else return black;
     }
-    
+    const remainingFormatted = props.remaining.toLocaleString('en', {useGrouping:true});
     return (
         <div className='col-md-6'>
-            <p id="remaining" className='text-center fw-bold display-5 m-5' style={{color:getColor()}}>$ {props.remaining}</p>
+        
+            <p id="remaining" className='text-center mb-5' style={{color:getColor()}}><span className='display-5  me-2'>${remainingFormatted}</span> remaining</p>
+
             <BudgetAmount 
                 budgetAmount={props.budgetAmount}
                 canEditBudgetAmount={props.canEditBudgetAmount}
@@ -170,7 +172,6 @@ function CreatBudgetTable(props) {
                 onDeleteExpenseClick={props.onDeleteExpenseClick}
                 />
         </div>
-
     )
 }
 
@@ -196,14 +197,21 @@ function BudgetGraph({categories, categoryTotals}) {
              
               layout={
                 {
+                  title: {
+                    text: 'Spending by Category',
+                    font: {
+                        family: 'Helvetica',
+                        color: 'black'
+                    },
+                    x: .48,
+                  
+                   
+                  },
                   showlegend: false,
-                  width: 500,
-                  height: 500,
+                  width: 450,
+                  height: 450,
                   margin: {
-                    t: 160,
-                    b: 0,
-                    l: 0,
-                    r: 0
+                   
                   }
                 }
               }
@@ -235,8 +243,8 @@ export default function CreateBudgetApp({
     }
 
     const categoriesAndTotals = getCategoryTotals(expenses);
-    const categories = Object.keys(categoriesAndTotals);
-    const categoryTotals = Object.values(categoriesAndTotals);
+    const categories = Object.keys(categoriesAndTotals).length === 0 ? ['Spending']: Object.keys(categoriesAndTotals);
+    const categoryTotals = Object.keys(categoriesAndTotals).length === 0 ? [100] : Object.values(categoriesAndTotals);
     
     const [canEditBudgetAmount, setCanEditBudgetAmount] = useState(true);
     

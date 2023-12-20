@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {Suspense, useState } from 'react';
 import ExpenseModal from './ExpenseModal';
 import { v4 as uuidv4 } from 'uuid';
 import CreateBudgetApp from './CreateBudgetApp';
@@ -153,49 +153,52 @@ export default function BudgetCalculator() {
     setRemaining(getRemaining(budgetAmount, expensesCopy));
   }
 
-    
-    return (
-    
-        <div className='container-lg'>
-          <CreateBudgetApp 
-            budgetAmount={budgetAmount}
-            onBudgetAmountChange={handleBudgetAmountChange}
-            remaining={remaining}
-            expenses={expenses}
-            onEditExpenseClick={handleEditExpenseClick}
-            onDeleteExpenseClick={deleteExpense}
-          />
+  function Loading() {
+    return "Loading...";
+  }
 
-        <ExpenseModal 
-          id='createExpenseModal'
-          title='Create expense'
-          disabled={isSaveDisabled}
-          currentCategoryId={currentCategoryId}
-          currentCategory={currentCategory}
-          currentDescription={currentDescription}
-          currentAmount={currentAmount}
-          onCategoryChange={handleCategoryChange}
-          onDescriptionChange={handleDescriptionChange}
-          onAmountChange={handleAmountChange}
-          onSave={saveExpense}
+  return (
+    <Suspense fallback={<Loading />}>
+      <div className='container-lg'>
+        <h1 className='text-center text-uppercase mb-3 mt-3'>Budget Calculator</h1>
+        <CreateBudgetApp 
+          budgetAmount={budgetAmount}
+          onBudgetAmountChange={handleBudgetAmountChange}
+          remaining={remaining}
+          expenses={expenses}
+          onEditExpenseClick={handleEditExpenseClick}
+          onDeleteExpenseClick={deleteExpense}
         />
-        <ExpenseModal
-          id='editExpenseModal' //needs to be different
-          title='Edit expense'
-          disabled={isSaveDisabled}
-          currentCategoryId={currentCategoryId}
-          currentCategory={currentCategory}
-          currentDescription={currentDescription}
-          currentAmount={currentAmount}
-          onCategoryChange={handleCategoryChange}
-          onDescriptionChange={handleDescriptionChange}
-          onAmountChange={handleAmountChange}
-          onSave={updateExpense} //needs to be different
 
-          />
-        
-        </div>
-  
-    )
+      <ExpenseModal 
+        id='createExpenseModal'
+        title='Create expense'
+        disabled={isSaveDisabled}
+        currentCategoryId={currentCategoryId}
+        currentCategory={currentCategory}
+        currentDescription={currentDescription}
+        currentAmount={currentAmount}
+        onCategoryChange={handleCategoryChange}
+        onDescriptionChange={handleDescriptionChange}
+        onAmountChange={handleAmountChange}
+        onSave={saveExpense}
+      />
+      <ExpenseModal
+        id='editExpenseModal' //needs to be different
+        title='Edit expense'
+        disabled={isSaveDisabled}
+        currentCategoryId={currentCategoryId}
+        currentCategory={currentCategory}
+        currentDescription={currentDescription}
+        currentAmount={currentAmount}
+        onCategoryChange={handleCategoryChange}
+        onDescriptionChange={handleDescriptionChange}
+        onAmountChange={handleAmountChange}
+        onSave={updateExpense} //needs to be different
+
+        />
+      </div>
+    </Suspense>
+  )
   
 }

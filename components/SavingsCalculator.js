@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function SavingsCalculator() {
     /*
@@ -14,6 +14,18 @@ export default function SavingsCalculator() {
 
     const conversion = {"day": 1, "week": 7, "semi-month": 15, "month": 30}
 
+    useEffect(() => {
+        const data = sessionStorage.getItem("goal");
+        if (data) {
+            const obj = JSON.parse(data);
+            setPayment(obj.payment);
+            setFrequency(obj.frequency);
+            setDeadline(obj.deadline);
+            setDeadlineType(obj.deadlineType);
+            setGoal(obj.goal);
+        }
+    }, []);
+    
     function calcGoal(payment, deadline, deadlineType, frequency) {
         const convertedDeadline = deadline * conversion[deadlineType];
         const convertedFrequency = conversion[frequency];
@@ -55,9 +67,39 @@ export default function SavingsCalculator() {
         setPayment(paymentAmount);
     }
 
+    function handleSaveGoal() {
+        //save to session storage
+        const convertedDeadline = deadline * conversion[deadlineType];
+        const convertedFrequency = conversion[frequency];
+        const numPayments = convertedDeadline /convertedFrequency;
+        const data = {
+            payment: payment,
+            frequency: frequency,
+            deadline: deadline,
+            deadlineType: deadlineType,
+            goal: goal,
+            numPayments: numPayments,
+        }
+
+        sessionStorage.setItem('goal', JSON.stringify(data));
+        //show success banner
+        const alertContainer = document.getElementById('alertContainer');
+        const wrapper = document.createElement('div');
+        const alert = `
+            <div class="alert alert-dark alert-dismissible fixed-top d-flex align-items-center" role="alert">
+                <i class="bi bi-check-lg me-2"></i>
+                <div>Goal created. Go to savings to track progress.</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        `
+        wrapper.innerHTML = alert;
+        alertContainer.append(wrapper);
+    }
     return (
         <div className="container-sm">
-            <div className="row  mt-5 mb-3">
+            <div id="alertContainer"></div>
+            <h1 className='text-center text-uppercase mt-3 mb-3'>Savings Calculator</h1>
+            <div className="row mb-3">
                 <label className="text-uppercase fw-bold fs-4 mb-1">Payment</label>
                 <div className='input-group'>
                     <span className="input-group-text">$</span>
@@ -95,8 +137,8 @@ export default function SavingsCalculator() {
                     <input type="number" className="form-control form-control-lg" value={goal} onChange={handleGoalChange} />
                 </div>
             </div>
-            <div class="row g-0">
-                <button type="button" class="btn btn-primary btn-lg text-uppercase fw-bold">Create goal</button>
+            <div class="row g-0 mb-10">
+                <button type="button" class="btn btn-primary btn-lg text-uppercase fw-bold" onClick={handleSaveGoal}>Save goal</button>
             </div>
         </div>
     )
