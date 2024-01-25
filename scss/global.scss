@@ -23,10 +23,12 @@ $modal-content-border-radius: 0;
 $modal-header-border-width: 0;
 $modal-footer-border-width: 0;
 
+$accordion-padding-x: 0rem;
 $accordion-border-color: #000000;
+$accordion-icon-active-color: #000000;
 $accordion-border-width: 2px;
 $accordion-border-radius: 0;
-$accordion-button-active-bg: $primary;
+$accordion-button-active-bg: #ffffff;
 $accordion-button-active-color: #000000;
 $accordion-button-focus-border-color: #000000;
 $accordion-button-focus-box-shadow: 0;
@@ -110,6 +112,10 @@ input[type=number] {
 
 .mb-10 {
     margin-bottom: 10em;
+}
+
+.mt-10 {
+    margin-top: 6em;
 }
 
 .text-pink {

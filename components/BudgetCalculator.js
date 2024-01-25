@@ -1,204 +1,92 @@
-import {Suspense, useState } from 'react';
-import ExpenseModal from './ExpenseModal';
-import { v4 as uuidv4 } from 'uuid';
-import CreateBudgetApp from './CreateBudgetApp';
+import {useState } from 'react';
+import { BudgetTable } from "./BudgetTable";
 
 export default function BudgetCalculator() {
-  let budget = [
-    {
-      id: '1',
-      budgetId: 123,
-      categoryId: '0',
-      category: 'Recurring Bills',
-      description: 'Rent', 
-      amount: 2000
-    },
-    {
-      id: '2', 
-      budgetId: 123,
-      categoryId: '0',
-      category: 'Recurring Bills',
-      description: 'Lights', 
-      amount: 100
-    },
-    {
-      id: '3',
-      budgetId: 123,
-      categoryId: '1',
-      category: 'Food', //??? can this be pulled  from a category object
-      description: 'Groceries', 
-      amount: 300
-    }
-  ];
+    const budget = [
+      {
+        id: '0',
+        userId: 'a',
+        amount: 5000,
+        date: '01-01-2024',
+        categoryId: 'category0',
+        categoryName: 'Employment',
+        categoryType: 'income',
+        tracked:[{id: '1', amount: 2500, details: "Work", date: '01-15-2024'}]
+      },
+      {
+        id: '1',
+        userId: 'a',
+        amount: 2000,
+        date: '01-01-2024',
+        categoryId: 'category1',
+        categoryName: 'Rent',
+        categoryType: 'expense',
+        tracked:[]
+      },
+      {
+        id: '2',
+        userId: 'a',
+        amount: 300,
+        date: '01-01-2024',
+        categoryId: 'category2',
+        categoryName: 'Electric',
+        categoryType: 'expense',
+        tracked:[]
+      },
+      {
+        id: '3',
+        userId: 'a',
+        amount: 500,
+        date: '01-01-2024',
+        categoryId: 'category3',
+        categoryName: 'Food',
+        categoryType: 'expense',
+        tracked:[]
+      },
+      {
+        id: '4',
+        userId: 'a',
+        amount: 1000,
+        date: '01-01-2024',
+        categoryId: 'category4',
+        categoryName: 'Emergency fund',
+        categoryType: 'savings',
+        tracked:[]
+      },
+    ];
 
-  const [budgetId, setBudgetId] = useState(uuidv4());
-  const [remaining, setRemaining] = useState(0);
-  const [budgetAmount, setBudgetAmount] = useState('');
-  const [expenses, setExpenses] = useState([]);
-  const [currentExpenseId, setCurrentExpenseId] = useState('');
-  const [currentCategoryId, setCurrentCategoryId] = useState('0');
-  const [currentCategory, setCurrentCategory] = useState('Recurring Bills')
-  const [currentDescription, setCurrentDescription] = useState('');
-  const [currentAmount, setCurrentAmount] = useState('');
-  const [isSaveDisabled, setIsSaveDisabled] = useState(true);
+    const [expenses, setExpenses] = useState(budget);
 
+    const expenseTotal = expenses.filter((item) => item.categoryType != 'income')
+    .reduce((sum, item) => sum + item.amount, 0)
 
-  function handleBudgetAmountChange(e){
-    const amount = e.target.value;
-    setBudgetAmount(amount)
-    setRemaining(getRemaining(amount, expenses));
-  }
-  function toggleSaveDisabled(description, amount) {
-    if (description == '' || amount == '' || amount <= 0) {
-      setIsSaveDisabled(true)
-    } else {
-      setIsSaveDisabled(false)
-    }
-  }
-  
-  function handleCategoryChange(e) {
-    const category = e.target.options[e.target.selectedIndex].text
-    setCurrentCategoryId(e.target.value)
-    setCurrentCategory(category)
-  }
-  function handleDescriptionChange(e) {
-    const description = e.target.value;
-    setCurrentDescription(description)
-    toggleSaveDisabled(description, currentAmount);
-  }
+    const incomeTotal = expenses.filter((item) => item.categoryType == 'income')
+      .reduce((sum, item) => sum + item.amount, 0);
 
-  function handleAmountChange(e) {
-    const amount = e.target.value;
-    setCurrentAmount(parseInt(amount));
-    toggleSaveDisabled(currentDescription, amount);
-  }
-  
-  function getRemaining(amount, expenses) {
-    let totalExpenses = 0;
+    const remaining = incomeTotal - expenseTotal;
 
-    for(let expense of expenses) {
-      totalExpenses += expense.amount;
-    }
+    return (
+        <div className="container-fluid">
+          <div className='row'>
+            <div className="col-md-6">
 
-    return amount - totalExpenses;
-  }
+                <div className="row mt-3 g-0 sticky-top bg-white">
+                  <p className="col-12 fs-5 fw-bold">Remaining to allocate: <span>${remaining}</span></p>
+                  <span className="col-5 fw-bold">Category</span>
+                  <span className="col-2 fw-bold text-end">Planned</span>
+                  <span className="col-2 fw-bold text-end">Actual</span>
+                  <span className="col-2 fw-bold text-end">Left</span>
+                </div>
 
-  function saveExpense() {
-    
-    const expense = {
-      id: uuidv4(),
-      budgetId: budgetId,
-      categoryId: currentCategoryId,
-      category: currentCategory,
-      description: currentDescription,
-      amount: currentAmount
-    }
+            <div className="row">
+              <BudgetTable expenses={expenses}/>
+              </div>
+            </div>
 
-    // add the expense object with all of the information in the budget 
-    const items = [...expenses, expense];
-    setExpenses(items);
-    setRemaining(getRemaining(budgetAmount, items));
-    //reset the state of category, description and amount?
-    setCurrentCategoryId('0');
-    setCurrentCategory('Recurring Bills');
-    setCurrentDescription('');
-    setCurrentAmount('');
-      
-  }
-
-  function handleEditExpenseClick(e) {
-    const id = e.currentTarget.getAttribute('data-id');
-    const expense = expenses.find(expense => expense.id == id);
-    console.log(expense);
-  
-    //prefill values
-    setCurrentExpenseId(expense.id);
-    setCurrentCategoryId(expense.categoryId);
-    setCurrentCategory(expense.category);
-    setCurrentDescription(expense.description);
-    setCurrentAmount(expense.amount);
-  
-  }
-
-  function updateExpense() {
-    const expensesCopy = expenses.map(expense => {
-      if (expense.id == currentExpenseId) {
-        return {
-          ...expense,
-          categoryId: currentCategoryId,
-          category: currentCategory,
-          description: currentDescription,
-          amount: currentAmount
-        }
-      } else {
-        return expense;
-      }
-    });
-    setExpenses(expensesCopy)
-    setRemaining(getRemaining(budgetAmount, expensesCopy));
-  }
-
-  function deleteExpense(e) {
-    const id = e.currentTarget.getAttribute('data-id');
-    
-    let expensesCopy = [];
-    for (let expense of expenses) {
-      if (expense.id !== id) {
-        expensesCopy.push({...expense});
-      }
-      
-    }
-   
-    setExpenses(expensesCopy)
-    setRemaining(getRemaining(budgetAmount, expensesCopy));
-  }
-
-  function Loading() {
-    return "Loading...";
-  }
-
-  return (
-    <Suspense fallback={<Loading />}>
-      <div className='container-lg'>
-        <h1 className='text-center text-uppercase mb-3 mt-3'>Budget Calculator</h1>
-        <CreateBudgetApp 
-          budgetAmount={budgetAmount}
-          onBudgetAmountChange={handleBudgetAmountChange}
-          remaining={remaining}
-          expenses={expenses}
-          onEditExpenseClick={handleEditExpenseClick}
-          onDeleteExpenseClick={deleteExpense}
-        />
-
-      <ExpenseModal 
-        id='createExpenseModal'
-        title='Create expense'
-        disabled={isSaveDisabled}
-        currentCategoryId={currentCategoryId}
-        currentCategory={currentCategory}
-        currentDescription={currentDescription}
-        currentAmount={currentAmount}
-        onCategoryChange={handleCategoryChange}
-        onDescriptionChange={handleDescriptionChange}
-        onAmountChange={handleAmountChange}
-        onSave={saveExpense}
-      />
-      <ExpenseModal
-        id='editExpenseModal' //needs to be different
-        title='Edit expense'
-        disabled={isSaveDisabled}
-        currentCategoryId={currentCategoryId}
-        currentCategory={currentCategory}
-        currentDescription={currentDescription}
-        currentAmount={currentAmount}
-        onCategoryChange={handleCategoryChange}
-        onDescriptionChange={handleDescriptionChange}
-        onAmountChange={handleAmountChange}
-        onSave={updateExpense} //needs to be different
-
-        />
-      </div>
-    </Suspense>
-  )
-  
+            <div className="col-md-6">
+              Graph goes here
+            </div>
+          </div>
+        </div>
+    )
 }
