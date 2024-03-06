@@ -1,4 +1,4 @@
-import {useState } from 'react';
+import {useEffect, useState } from 'react';
 import BudgetTable from "./BudgetTable";
 import AddCategoryModal from './AddCategoryModal';
 import { v4 as uuidv4 } from 'uuid';
@@ -6,7 +6,7 @@ import { v4 as uuidv4 } from 'uuid';
 export default function BudgetCalculator() {
     const items = [
       {
-        id: '0',
+        id: uuidv4(),
         budgetId: 'a',
         amount: 5000,
         date: '01-01-2024',
@@ -17,7 +17,7 @@ export default function BudgetCalculator() {
         isPlanned: true
       },
       {
-        id: '10', 
+        id: uuidv4(), 
         budgetId: 'a',
         amount: 2500, 
         date: '01-15-2024',
@@ -28,29 +28,29 @@ export default function BudgetCalculator() {
         isPlanned: false
       },
       {
-        id: '1',
+        id: uuidv4(),
         budgetId: 'a',
         amount: 2000,
         date: '01-01-2024',
         group: 'expenses',
-        categoryId: 'category1',
+        categoryId: 'category4',
         categoryName: 'Rent',
         categoryType: 'expense',
         isPlanned: true
       },
       {
-        id: '2',
+        id: uuidv4(),
         budgetId: 'a',
         amount: 300,
         date: '01-01-2024',
         group: 'expenses',
-        categoryId: 'category2',
-        categoryName: 'Electric',
+        categoryId: 'category5',
+        categoryName: 'Utilities',
         categoryType: 'expense',
         isPlanned: true
       },
       {
-        id: '3',
+        id: uuidv4(),
         budgetId: 'a',
         amount: 500,
         date: '01-01-2024',
@@ -61,12 +61,12 @@ export default function BudgetCalculator() {
         isPlanned: true
       },
       {
-        id: '4',
+        id: uuidv4(),
         budgetId: 'a',
         amount: 1000,
         date: '01-01-2024',
         group: 'savings',
-        categoryId: 'category4',
+        categoryId: 'category7',
         categoryName: 'Emergency fund',
         categoryType: 'expense',
         isPlanned: true
@@ -75,61 +75,64 @@ export default function BudgetCalculator() {
 
     const budgetCategories = [
       {
-        id: '0',
+        id: 'category0',
         name: 'Employment',
         type: 'income'
       },
       {
-        id: '1',
+        id: 'category1',
         name: 'Investments',
         type: 'income'
       },
       {
-        id: '2',
+        id: 'category2',
         name: 'Transportation',
         type: 'expense'
       },
       {
-        id: '3',
+        id: 'category3',
         name: 'Food',
         type: 'expense'
       },
       {
-        id: '4',
-        name: 'Housing',
+        id: 'category4',
+        name: 'Rent',
         type: 'expense'
       },
       {
-        id: '5',
+        id: 'category5',
         name: 'Utilities',
         type: 'expense'
       },{
-        id: '6',
+        id: 'category6',
         name: 'Entertainment',
         type: 'expense'
       },
       {
-        id: '7',
+        id: 'category7',
         name: 'Emergency fund',
         type: 'expense'
       },
       {
-        id: '8',
+        id: 'category8',
         name: 'Retirement',
         type: 'expense'
       },
       {
-        id: '9',
+        id: 'category9',
         name: 'Home',
         type: 'expense'
-      },{
-        id: '10',
+      },
+      {
+        id: 'category10',
         name: 'Vacation',
         type: 'expense'
-      },
+      }
     ];
 
     const [budgetItems, setBudgetItems] = useState(items); 
+    const [showAddItemRow, setShowAddItemRow] = useState('');
+
 
     const expenseTotal = budgetItems.filter((item) => item.categoryType != 'income' && item.isPlanned)
     .reduce((sum, item) => sum + item.amount, 0)
@@ -139,9 +142,8 @@ export default function BudgetCalculator() {
 
     const remaining = incomeTotal - expenseTotal;
 
-    function saveBudgetItem(e) {
+    function createBudgetItem(e) {
       e.preventDefault();
-
       const form = new FormData(e.currentTarget);
       const categoryId = form.get('category');
       const amount = form.get('amount')
@@ -163,6 +165,33 @@ export default function BudgetCalculator() {
       console.log(budgetItem);
       const items = [...budgetItems, budgetItem];
       setBudgetItems(items);
+      setShowAddItemRow('')
+  }
+
+  function updateBudgetItem(e) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const categoryId = form.get('category');
+    const amount = parseFloat(form.get('amount'));
+    const id = form.get('id');
+    const category = budgetCategories.find((category)=> category.id == categoryId);
+    const items = budgetItems.map(item => {
+      if (item.id === id) {
+        return {...item, 
+          categoryId: categoryId, 
+          categoryName: category.name, 
+          categoryType: category.type, 
+          amount: amount};
+      } else {
+        return item;
+      }
+    });
+    setBudgetItems(items);
+  }
+
+  function deleteBudgetItem(id) {
+    const items = budgetItems.filter(item => item.id != id);
+    setBudgetItems(items);
   }
 
     return (
@@ -173,7 +202,7 @@ export default function BudgetCalculator() {
                 <div className="sticky-top bg-white">
                   <p className="fs-4 fw-bold text-center mb-0">${remaining}</p>
                   <p className="text-center">Remaining to allocate</p>
-                  <div className="row g-0 p-2">
+                  <div className="row g-0 ps-2 pt-3 pb-3 bg-primary-subtle">
                     <span className="col-5 fw-bold">Category</span>
                     <span className="col-2 fw-bold">Budget</span>
                     <span className="col-2 fw-bold">Actual</span>
@@ -185,7 +214,11 @@ export default function BudgetCalculator() {
               <BudgetTable 
                 budgetItems={budgetItems}
                 categories={budgetCategories}
-                onSaveBudgetItem={saveBudgetItem}
+                showAddItemRow={showAddItemRow}
+                onSetShowAddItemRow={setShowAddItemRow}
+                onCreateBudgetItem={createBudgetItem}
+                onDeleteBudgetItem={deleteBudgetItem}
+                onUpdateBudgetItem={updateBudgetItem}
                 />
             </div>
 
