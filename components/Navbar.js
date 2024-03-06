@@ -13,7 +13,7 @@ export default function Navbar() {
     }
 
     return (
-        <nav class="navbar fixed-bottom mt-5 border-top shadow-lg text-body-secondary bg-body-tertiary nav-justified"> 
+        <nav class="navbar fixed-bottom p-0 mt-5 border-top shadow-lg text-body-secondary bg-body-tertiary nav-justified"> 
             <Link class={`nav-link border-end ${isActive('/')}`} href="/">
                 <i className="bi bi-wallet2 d-block fs-5"></i>
                 Budget

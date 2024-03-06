@@ -1,19 +1,19 @@
-$secondary: #4527A0;
-$primary: #B2FF59;
+$primary: #4527A0;
+$secondary: #B2FF59;
 $info: #00BFA5;
-
+$success: #00C853;
 
 // $btn-padding-y-lg: 1.25rem;
 // $btn-padding-x-lg: 1.25rem;
-$btn-border-radius: 0;
-$btn-border-radius-sm: 0;
-$btn-border-radius-lg: 0;
+// $btn-border-radius: 0;
+//$btn-border-radius-sm: 0;
+//$btn-border-radius-lg: 0;
 
-$input-border-color: #000000;
-$input-border-width: 2px;
-$input-border-radius: 0;
-$input-border-radius-lg: 0;
-$input-focus-border-color: #000000;
+//$input-border-color: #000000;
+//$input-border-width: 2px;
+//$input-border-radius: 0;
+//$input-border-radius-lg: 0;
+//$input-focus-border-color: $secondary;
 $input-focus-box-shadow: 0;
 $input-group-addon-bg: #ffffff;
 
@@ -47,7 +47,7 @@ $alert-border-radius: 0;
 
 .active {
     font-weight: bold;
-    color: $secondary;
+    color: $primary;
 }
 
 .wrapper {
